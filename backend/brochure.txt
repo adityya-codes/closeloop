@@ -1,0 +1,17 @@
+CloseLoop Overview: CloseLoop AI is an automated WhatsApp sales assistant and CRM platform for Indian SaaS and service businesses. It answers buyer questions from your company docs, generates Razorpay payment links automatically, settles orders via webhooks, and supports instant human agent takeover.
+
+Plans Overview: CloseLoop offers 3 paid plans — Starter Plan (₹999/month), Pro Plan (₹2,999/month or ₹29,999/year), and Enterprise Plan (₹9,999/month). No free tier is offered, and there are no setup fees.
+
+Starter Plan: ₹999/month. Includes 1 WhatsApp number, up to 500 AI replies per month, and basic lead capture. Best for solo founders testing automation.
+
+Pro Plan: ₹2,999/month (or ₹29,999/year, saving 2 months). Includes 3 WhatsApp numbers, unlimited AI replies, automated Razorpay payment links, and the live CRM operator dashboard.
+
+Enterprise Plan: ₹9,999/month. Includes custom API and webhook integrations, dedicated onboarding engineer, multi-team operator access, and priority SLA support.
+
+Integrations & Setup: CloseLoop connects with WhatsApp Business Cloud API, Razorpay Payment Links, and REST webhooks. Standard onboarding takes under 15 minutes using your existing business documents; no coding is required for Starter or Pro.
+
+Security & Data Privacy: All webhook events are verified using HMAC-SHA256 signatures, customer chat transcripts are stored in isolated PostgreSQL databases with encrypted transit (TLS), and API keys are never exposed to the client.
+
+Refund & Cancellation Policy: We offer a 7-day no-questions-asked refund on all monthly plans. Annual plans are refundable within 14 days of purchase and non-refundable after 14 days. You can cancel anytime with zero lock-in fees.
+
+Support Hours & SLA: Live human support is available Monday to Saturday, 10 AM to 7 PM IST via WhatsApp and email. Enterprise customers also receive priority 2-hour response SLAs.

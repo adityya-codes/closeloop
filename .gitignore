@@ -1,5 +1,20 @@
+# Environment & secrets
 .env
+*.env.local
+backend/.env
+frontend/.env
+
+# Python
 __pycache__/
+*.py[cod]
 venv/
+.venv/
+.pytest_cache/
+
+# Frontend
 frontend/node_modules/
 frontend/dist/
+frontend/dist-ssr/
+
+# OS / Editor
+.DS_Store
