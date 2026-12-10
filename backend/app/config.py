@@ -9,7 +9,13 @@ load_dotenv(BASE_DIR / ".env")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 WEBHOOK_SECRET = os.getenv("RAZORPAY_WEBHOOK_SECRET", "dev_webhook_secret")
-BASE_URL = (os.getenv("RENDER_EXTERNAL_URL") or "http://127.0.0.1:8000").rstrip("/")
+_vercel_url = os.getenv("VERCEL_PROJECT_PRODUCTION_URL") or os.getenv("VERCEL_URL")
+_default_base_url = f"https://{_vercel_url}" if _vercel_url else "http://127.0.0.1:8000"
+BASE_URL = (
+    os.getenv("BASE_URL")
+    or os.getenv("RENDER_EXTERNAL_URL")
+    or _default_base_url
+).rstrip("/")
 
 BROCHURE_PATH = BASE_DIR / "brochure.txt"
 

@@ -4,6 +4,7 @@ openai
 python-dotenv
 pydantic
 sqlalchemy
+psycopg[binary]
 psycopg2-binary
 alembic
 pytest
