@@ -57,7 +57,7 @@ export function OperatorConsole({
   };
 
   return (
-    <div className="flex h-full flex-col gap-4">
+    <div className="flex h-full min-h-0 flex-col gap-4">
       {/* KPI Cards */}
       <div className="grid grid-cols-3 gap-3">
         <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
@@ -94,7 +94,7 @@ export function OperatorConsole({
       {/* Main Split Inbox */}
       <div className="grid min-h-0 flex-1 grid-cols-12 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
         {/* Left Lead List */}
-        <div className="col-span-5 flex flex-col border-r border-slate-200">
+        <div className="col-span-5 flex min-h-0 flex-col border-r border-slate-200">
           <div className="flex flex-wrap gap-1 border-b border-slate-200 p-2.5">
             {(["all", "open", "payment_pending", "paid"] as const).map((tab) => (
               <button
@@ -156,7 +156,7 @@ export function OperatorConsole({
         </div>
 
         {/* Right Selected Lead Inspector */}
-        <div className="col-span-7 flex flex-col">
+        <div className="col-span-7 flex min-h-0 flex-col">
           {!selectedLead ? (
             <div className="flex h-full items-center justify-center p-6 text-center text-xs text-slate-400">
               Select a lead from the list or send a message in the simulator.
