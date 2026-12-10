@@ -40,7 +40,7 @@ export function CustomerSimulator({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = input.trim();
-    if (!trimmed || sending) return;
+    if (!phone.trim() || !trimmed || sending) return;
 
     setInput("");
     setSending(true);
@@ -83,9 +83,13 @@ export function CustomerSimulator({
       <div className="flex-1 space-y-3 overflow-y-auto bg-slate-50/70 p-4">
         {messages.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center text-center text-xs text-slate-400">
-            <p className="font-medium text-slate-500">No messages yet</p>
+            <p className="font-medium text-slate-500">
+              {phone.trim() ? "No messages yet" : "Enter a phone number"}
+            </p>
             <p className="mt-1">
-              Try asking: &ldquo;What plans do you offer?&rdquo; or &ldquo;I want to buy Pro&rdquo;
+              {phone.trim()
+                ? <>Try asking: &ldquo;What plans do you offer?&rdquo; or &ldquo;I want to buy Pro&rdquo;</>
+                : "Type a customer phone number in the top-right box to start chatting"}
             </p>
           </div>
         ) : (
@@ -129,12 +133,16 @@ export function CustomerSimulator({
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Message as customer..."
+          placeholder={
+            phone.trim()
+              ? "Message as customer..."
+              : "Enter a phone number above first..."
+          }
           className="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:border-slate-900 focus:outline-none"
         />
         <button
           type="submit"
-          disabled={sending || !input.trim()}
+          disabled={sending || !input.trim() || !phone.trim()}
           className="inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Send className="h-3.5 w-3.5" />

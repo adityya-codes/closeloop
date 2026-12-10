@@ -9,7 +9,7 @@ const API_BASE = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 export default function App() {
   const [searchParams] = useSearchParams();
-  const initialPhone = searchParams.get("phone") || "9876543210";
+  const initialPhone = searchParams.get("phone") || "";
 
   const [leads, setLeads] = useState<Lead[]>([]);
   const [customerPhone, setCustomerPhone] = useState(initialPhone);
@@ -48,10 +48,12 @@ export default function App() {
   }, []);
 
   const handleSendCustomerMessage = async (message: string) => {
+    const trimmedPhone = customerPhone.trim();
+    if (!trimmedPhone) return;
     await fetch(`${API_BASE}/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ phone: customerPhone, message }),
+      body: JSON.stringify({ phone: trimmedPhone, message }),
     });
     await fetchLeads();
   };
