@@ -14,6 +14,8 @@ An AI sales assistant, CRM inbox, and webhook-driven payment closing console bui
 
 ## Architecture
 
+![CloseLoop AI architecture](assets/architecture.png)
+
 ```text
 React + TypeScript UI (/ , /chat , /operator)
    │  POST /chat | GET /leads | POST /toggle-ai | POST /human-reply
